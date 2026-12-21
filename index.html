@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Q Studio — AI short dramas, video & novel covers</title>
+<meta name="theme-color" content="#000000" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='30' cy='30' r='17' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M40 40 L53 47 L40 54 Z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&display=swap" />
+<style>
+:root{--bg:#000;--bg2:#07070a;--fg:#fff;--mute:rgba(255,255,255,.56);--line:rgba(255,255,255,.12);--v:#8b5cf6;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:Geist,system-ui,sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,var(--bg) 100%)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* logo */
+.q{display:block;overflow:visible}
+.q circle{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.6s var(--ease) .2s forwards}
+.q path{fill:#fff;opacity:0;transform:translate(-6px,-6px);animation:slide .8s var(--ease) 1.3s forwards}
+.q-wrap{display:inline-block;border-radius:50%;transition:filter .8s var(--ease)}
+.q-wrap:hover{animation:breathe 3s var(--ease) infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes slide{to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{filter:drop-shadow(0 0 0 rgba(139,92,246,0))}50%{filter:drop-shadow(0 0 14px rgba(139,92,246,.75))}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 24px 18px;background:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,0));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nav a.q-wrap{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-9px 0 -9px -9px}
+.nav span{font-size:14px;font-weight:400;letter-spacing:.02em}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;overflow:hidden}
+.hero__bg{position:absolute;inset:0;z-index:-1;opacity:.14;filter:blur(30px) saturate(.6)}
+.hero__bg img{width:100%;height:100%;object-fit:cover}
+.hero__bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 35%,rgba(139,92,246,.18),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.3),#000 90%)}
+.hero h1{margin-top:36px;font-size:clamp(52px,11vw,128px);font-weight:200;letter-spacing:-.04em;line-height:1}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(.4em);animation:up 1.2s var(--ease) forwards}
+.hero p{margin-top:24px;color:var(--mute);font-size:clamp(15px,2vw,18px);opacity:0;animation:up 1.2s var(--ease) 1.4s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+.covers{display:flex;gap:clamp(10px,2.4vw,28px);justify-content:center;margin-top:88px;perspective:1000px;width:100%;max-width:880px}
+.cover{flex:1;max-width:190px;opacity:0;animation:fade 1.4s var(--ease) forwards;transition:transform 1.2s var(--ease)}
+@keyframes fade{to{opacity:1}}
+.cover__in{border-radius:10px;overflow:hidden;transition:transform .8s var(--ease),box-shadow .8s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);transform-style:preserve-3d;will-change:transform}
+.cover__in img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.cover:nth-child(1){animation-delay:1.6s}.cover:nth-child(2){animation-delay:1.72s}.cover:nth-child(3){animation-delay:1.84s}.cover:nth-child(4){animation-delay:1.96s}
+.cover__in:hover{box-shadow:0 30px 80px -20px rgba(139,92,246,.35)}
+
+/* modules */
+main{max-width:1040px;margin:0 auto;padding:80px 24px 120px}
+.mod{border-top:1px solid var(--line)}
+.mod:last-child{border-bottom:1px solid var(--line)}
+.mod__btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:44px 0;cursor:pointer;min-height:44px}
+.mod__btn:focus-visible{outline:1px solid var(--v);outline-offset:6px}
+.mod__title{font-size:clamp(24px,4.4vw,46px);font-weight:200;letter-spacing:-.025em;line-height:1.15;transition:color .6s var(--ease)}
+.mod__title small{color:var(--mute);font-size:.62em;margin-left:.3em}
+.arrow{flex:none;width:40px;height:12px;transition:transform .7s var(--ease)}
+.arrow path{stroke:#fff;stroke-width:1;fill:none}
+.mod.open .arrow{transform:rotate(90deg)}
+.mod__btn:hover .arrow{transform:translateX(6px)}
+.mod.open .mod__btn:hover .arrow{transform:rotate(90deg)}
+.mod__body{height:0;overflow:hidden;transition:height .8s var(--ease)}
+.mod__inner{padding:0 0 56px;color:var(--mute);font-size:16px;max-width:720px;opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.mod.open .mod__inner{opacity:1;transform:none;transition-delay:.15s}
+.mod__inner p+p,.mod__inner p+ol,.mod__inner p+div{margin-top:20px}
+.mod__inner strong{color:var(--fg);font-weight:400}
+.flow{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:20px;list-style:none;font-size:14px}
+.flow li{color:var(--fg)}
+.flow li:not(:last-child)::after{content:"→";color:var(--v);margin-left:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{font-size:13px;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:none;margin-top:28px}
+.gallery figure img{width:100%;height:auto;border-radius:8px}
+.gallery figcaption{margin-top:10px;font-size:13px;line-height:1.4}
+.gallery figcaption b{display:block;color:var(--fg);font-weight:400}
+.steps{list-style:none;display:grid;gap:24px;margin-top:8px}
+.steps li{display:grid;grid-template-columns:48px 1fr;align-items:baseline}
+.steps li i{font-style:normal;font-size:28px;font-weight:200;color:var(--fg)}
+.steps li i::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--v);margin-left:6px;vertical-align:middle;box-shadow:0 0 10px var(--v)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+footer{display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px 24px calc(56px + env(safe-area-inset-bottom));color:var(--mute);font-size:12px;letter-spacing:.04em}
+
+@media (max-width:640px){
+  .nav{padding-left:18px}
+  .hero{padding-top:100px}
+  .covers{margin-top:64px}
+  .mod__btn{padding:32px 0}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .arrow{width:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .q circle{stroke-dashoffset:0}.q path{opacity:1;transform:none}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a href="#top" class="q-wrap" aria-label="Q Studio home"><svg class="q" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="30" r="22" pathLength="100"/><path d="M44 46 L58 53 L44 60 Z"/></svg></a>
+  <span>Q Studio</span>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"><img src="hero-covers.jpg" alt="" /></div>
+  <div class="q-wrap"><svg class="q" width="120" height="120" viewBox="0 0 64 64" role="img" aria-label="Q Studio logo"><circle cx="30" cy="30" r="22" stroke-width="1.2" style="stroke-width:1.2" pathLength="100"/><path d="M44 46 L58 53 L44 60 Z"/></svg></div>
+  <h1 id="wm" aria-label="Q Studio">Q Studio</h1>
+  <p>AI short dramas, video &amp; novel covers.</p>
+  <div class="covers" id="covers">
+    <div class="cover" data-d="0.6"><div class="cover__in"><img src="cover1.jpg" alt="Urban fantasy cover" /></div></div>
+    <div class="cover" data-d="1.1"><div class="cover__in"><img src="cover2.jpg" alt="Ancient romance cover" /></div></div>
+    <div class="cover" data-d="0.8"><div class="cover__in"><img src="cover3.jpg" alt="Modern sweet romance cover" /></div></div>
+    <div class="cover" data-d="1.3"><div class="cover__in"><img src="cover4.jpg" alt="Comedy chibi cover" /></div></div>
+  </div>
+</section>
+
+<main>
+  <div class="mod rv">
+    <button class="mod__btn" aria-expanded="false" aria-controls="m1"><span class="mod__title">Video Workshop<small>· 视频工坊</small></span><svg class="arrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6 H38 M33 1 L38 6 L33 11"/></svg></button>
+    <div class="mod__body" id="m1"><div class="mod__inner">
+      <p>An <strong>AI video production line</strong> for cinematic AI shots, brand and image films, and serialized AI short dramas.</p>
+      <ol class="flow"><li>Script</li><li>Storyboard</li><li>Character assets</li><li>AI generation</li><li>Review</li><li>Final edit</li></ol>
+      <div class="tags"><span>Vertical 9:16</span><span>Up to 1080p / 4K</span></div>
+    </div></div>
+  </div>
+
+  <div class="mod rv">
+    <button class="mod__btn" aria-expanded="false" aria-controls="m2"><span class="mod__title">Novel Covers<small>· 小说封面</small></span><svg class="arrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6 H38 M33 1 L38 6 L33 11"/></svg></button>
+    <div class="mod__body" id="m2"><div class="mod__inner" style="max-width:none">
+      <p style="max-width:720px">Custom vertical covers for web novels: urban, ancient romance, sweet romance and comedy chibi. <strong>Delivered in 24 hours.</strong></p>
+      <div class="gallery">
+        <figure><img src="cover1.jpg" alt="Urban fantasy novel cover" loading="lazy" /><figcaption><b>Urban fantasy</b>男频都市</figcaption></figure>
+        <figure><img src="cover2.jpg" alt="Ancient romance novel cover" loading="lazy" /><figcaption><b>Ancient romance</b>古言</figcaption></figure>
+        <figure><img src="cover3.jpg" alt="Modern sweet romance novel cover" loading="lazy" /><figcaption><b>Modern sweet romance</b>甜宠现言</figcaption></figure>
+        <figure><img src="cover4.jpg" alt="Comedy chibi novel cover" loading="lazy" /><figcaption><b>Comedy chibi</b>Q版沙雕</figcaption></figure>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="mod rv">
+    <button class="mod__btn" aria-expanded="false" aria-controls="m3"><span class="mod__title">Process<small>· 合作流程</small></span><svg class="arrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6 H38 M33 1 L38 6 L33 11"/></svg></button>
+    <div class="mod__body" id="m3"><div class="mod__inner">
+      <ol class="steps">
+        <li><i>1</i><span>Send the title, genre and mood.</span></li>
+        <li><i>2</i><span>Receive a draft within 24 hours.</span></li>
+        <li><i>3</i><span>Revise, then receive the final high-resolution file.</span></li>
+      </ol>
+    </div></div>
+  </div>
+</main>
+
+<footer class="rv">
+  <span class="q-wrap"><svg class="q" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="30" r="22" pathLength="100"/><path d="M44 46 L58 53 L44 60 Z"/></svg></span>
+  <span>© 2026 Q Studio</span>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // staggered wordmark
+  var wm = document.getElementById('wm'), t = wm.textContent; wm.textContent = '';
+  t.split('').forEach(function(c,i){
+    var s = document.createElement('span');
+    s.setAttribute('aria-hidden','true');
+    s.textContent = c === ' ' ? '\u00a0' : c;
+    s.style.animationDelay = (0.5 + i*0.07) + 's';
+    wm.appendChild(s);
+  });
+
+  // reveal on scroll
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.15});
+    els.forEach(function(el,i){ el.style.transitionDelay = (i%3)*0.08+'s'; io.observe(el); });
+  } else els.forEach(function(el){ el.classList.add('in'); });
+
+  // accordion
+  document.querySelectorAll('.mod').forEach(function(m){
+    var b = m.querySelector('.mod__btn'), body = m.querySelector('.mod__body');
+    b.addEventListener('click', function(){
+      var open = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', open);
+      if (open) {
+        body.style.height = body.scrollHeight + 'px';
+        body.addEventListener('transitionend', function f(e){ if(e.propertyName==='height'){ if(m.classList.contains('open')) body.style.height='auto'; body.removeEventListener('transitionend',f);} });
+      } else {
+        body.style.height = body.scrollHeight + 'px';
+        body.offsetHeight;
+        body.style.height = '0px';
+      }
+    });
+  });
+
+  if (reduce) return;
+
+  // parallax + tilt
+  var covers = [].slice.call(document.querySelectorAll('.cover'));
+  var mx = 0, my = 0, sy = 0, raf = null;
+  function paint(){
+    raf = null;
+    covers.forEach(function(c){
+      var d = parseFloat(c.dataset.d);
+      c.style.transform = 'translate3d(' + (mx*10*d) + 'px,' + (my*8*d - sy*0.08*d) + 'px,0)';
+    });
+  }
+  function req(){ if(!raf) raf = requestAnimationFrame(paint); }
+  window.addEventListener('scroll', function(){ sy = window.scrollY; req(); }, {passive:true});
+  window.addEventListener('mousemove', function(e){ mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; req(); }, {passive:true});
+
+  covers.forEach(function(c){
+    var inn = c.querySelector('.cover__in');
+    inn.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      var r = inn.getBoundingClientRect(), x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
+      inn.style.transform = 'rotateY(' + (x*16) + 'deg) rotateX(' + (-y*16) + 'deg) translateZ(20px)';
+    });
+    inn.addEventListener('pointerleave', function(){ inn.style.transform = ''; });
+  });
+})();
+</script>
+</body>
+</html>
